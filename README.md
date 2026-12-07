@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StudyCoach — COMP4431 AI Learning Companion
 
 StudyCoach is a domain-specific educational web application built with Streamlit for introductory Artificial Intelligence (`COMP4431`). It combines hybrid passage retrieval over course notes with an OpenAI-compatible language model interface to provide source-grounded Q&A, interactive multiple-choice quizzes, and local per-topic learning analytics. When no external API key is configured, the system operates in offline reference mode using extracted passages and a curated 27-question bank.
@@ -102,3 +103,6 @@ python scripts/evaluate_retrieval.py
 - **PDF Parsing:** Requires selectable text (`PyMuPDF`); scanned image-only PDFs are not supported without external OCR.
 - **LLM Output Verification:** Programmatic validation enforces quiz JSON schema and source filename matching, but does not guarantee factual correctness of model-generated explanations.
 - **Local Storage:** Learning analytics are stored locally in SQLite (`data/progress.sqlite3`) keyed by learner profile name without multi-user authentication.
+=======
+# Study-Coach
+>>>>>>> 0ee48f0116058f89a81b96adb6507c9a1afa62cc
