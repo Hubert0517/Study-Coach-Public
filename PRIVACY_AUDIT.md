@@ -2,6 +2,8 @@
 
 Audit date: 2026-12-07 (Asia/Hong_Kong).
 
+**Later update:** This report records the original audit and proposed plan. The approved history rewrite was subsequently pushed. Sample notes, quiz questions, and benchmark cases were generated locally but are not tracked; they are not recovered originals. The current app is offline and session-only; the former online, cache, and SQLite behavior described below is historical. See README for current behavior.
+
 ## Scope and findings
 
 - Audited all 20 initially tracked files and all reachable history: 3 commits and 22 unique file blobs. The remote advertised only `main` and no tags at audit time. Local refs were included as well. This is not an audit of inaccessible GitHub caches, deleted refs, forks, issues, Actions artifacts, releases, or previously exported presentations.
@@ -56,4 +58,4 @@ No history rewrite or force push is authorized or performed by this cleanup.
 - Pattern scanning cannot prove absence of all secrets or arbitrary private data, identify every possible person name, or establish whether a credential was previously used. Obfuscated, unfamiliar, or never-committed local data is outside these guarantees.
 - Online mode intentionally sends questions, recent chat context, retrieved excerpts, and source filenames to the configured LLM provider. Avoid uploading private student material without suitable consent and provider policies.
 - Learner profiles and quiz responses are stored locally in SQLite without authentication. Streamlit caches parsed uploads at application level. Local disk access, shared deployments, cache retention, and provider request errors require a separate runtime privacy review; this change does not redesign storage, caching, or error handling.
-- Required knowledge/quiz/benchmark assets are missing from the repository. The application cannot currently reproduce its documented complete workflow from a fresh checkout; restoring approved originals is a separate functional task.
+- The original knowledge/quiz/benchmark assets remain unavailable; new sample replacements are not verified against the original course materials.

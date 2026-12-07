@@ -14,8 +14,9 @@ macOS / Linux:
 
 The app normally opens at http://localhost:8501.
 
-For online LLM answers and generated quizzes, copy .env.example to .env
-and add your own API key, base URL and model ID. Without an API, the
-source-reference mode and question bank still work.
+The app starts with an empty workspace. Upload your own PDF, Markdown,
+text, DOCX, or PPTX files using the sidebar. Searches and source-recognition
+practice run offline, and session results are not saved to a database.
+Older DOC and PPT files need conversion to DOCX or PPTX first.
 
 See README.md for the system design, tests and limitations.

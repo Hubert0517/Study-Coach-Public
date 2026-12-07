@@ -111,6 +111,39 @@ def parse_upload(filename: str, content: bytes) -> list[Passage]:
         except UnicodeDecodeError as e:
             raise ValueError("Text files must be UTF-8 encoded.") from e
         return parse_markdown(filename, decoded)
+    if ext in {".docx", ".pptx"}:
+        from io import BytesIO
+        from zipfile import ZipFile, BadZipFile
+        try:
+            with ZipFile(BytesIO(content)) as archive:
+                members = archive.infolist()
+                if len(members) > 5000 or sum(m.file_size for m in members) > 50 * 1024 * 1024:
+                    raise ValueError("The expanded Office document is too large.")
+            topic = Path(filename).stem.replace("_", " ")
+            sections = []
+            if ext == ".docx":
+                from docx import Document
+                doc = Document(BytesIO(content))
+                sections = [("document", "\n".join(p.text for p in doc.paragraphs))]
+                for table in doc.tables:
+                    sections.append(("table", "\n".join(" | ".join(c.text for c in row.cells) for row in table.rows)))
+            else:
+                from pptx import Presentation
+                deck = Presentation(BytesIO(content))
+                if len(deck.slides) > 100:
+                    raise ValueError("The presentation exceeds the 100-slide limit.")
+                for i, slide in enumerate(deck.slides, 1):
+                    text = "\n".join(shape.text for shape in slide.shapes if shape.has_text_frame)
+                    sections.append((f"slide {i}", text))
+            passages = [_make_passage(filename, loc, topic, topic, chunk)
+                        for loc, text in sections for chunk in split_text(text)]
+            if not passages:
+                raise ValueError("No selectable text detected in this Office document.")
+            return passages
+        except ValueError:
+            raise
+        except Exception as e:
+            raise ValueError("Unable to read this Office document.") from e
     if ext == ".pdf":
         import fitz
         try:
@@ -129,4 +162,4 @@ def parse_upload(filename: str, content: bytes) -> list[Passage]:
         if not passages:
             raise ValueError("No selectable text detected. Scanned PDFs require OCR, which is not included.")
         return passages
-    raise ValueError("Supported file types: PDF, Markdown and plain text.")
+    raise ValueError("Supported file types: PDF, Markdown, plain text, DOCX and PPTX.")

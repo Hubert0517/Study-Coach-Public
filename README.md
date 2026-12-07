@@ -1,6 +1,6 @@
-# StudyCoach — COMP4431 AI Learning Companion
+# StudyCoach
 
-StudyCoach is a domain-specific educational web application built with Streamlit for introductory Artificial Intelligence (`COMP4431`). It combines hybrid passage retrieval over course notes with an OpenAI-compatible language model interface to provide source-grounded Q&A, interactive multiple-choice quizzes, and local per-topic learning analytics. When no external API key is configured, the system operates in offline reference mode using extracted passages and a curated 27-question bank.
+StudyCoach is a local, upload-first learning workspace. It starts with **no preloaded notes or questions**. Upload your own files to search their contents and practise identifying the source of an excerpt.
 
 ## Team & Module Responsibilities
 
@@ -10,95 +10,43 @@ StudyCoach is a domain-specific educational web application built with Streamlit
 | **Team Member 2** | Streamlit interface, session state management & LLM client integration (`app.py`, `studycoach/llm.py`, `prompts/qa_system.txt`) |
 | **Team Member 3** | Quiz generation/validation, SQLite learning analytics & retrieval benchmark (`studycoach/quiz.py`, `studycoach/progress.py`, `prompts/quiz_system.txt`, `evaluation/`) |
 
-## Key Features
+The attribution describes original module responsibilities. The current application uses an offline, session-only workflow.
 
-| Module | Implementation | Source Files |
-|---|---|---|
-| **Document Ingestion** | Parses `.pdf` (via PyMuPDF), `.md`, and `.txt` files (up to 10 MB / 100 pages) into ~850-character passages with 110-character overlap while preserving filenames and page/section metadata in memory. | `studycoach/knowledge.py` |
-| **Hybrid Retrieval** | Ranks passages using a weighted combination of character n-gram TF-IDF (3–5 chars) and BM25 lexical scoring (`0.58 × cosine + 0.42 × normalized BM25`), filtering out low-overlap queries. | `studycoach/retrieval.py` |
-| **Grounded Q&A** | Passes top-ranked passages and recent conversation context to an OpenAI-compatible `/chat/completions` endpoint; falls back to labelled source extracts (`offline_reference`) when offline. | `studycoach/llm.py`, `prompts/qa_system.txt` |
-| **Practice Lab** | Generates JSON-validated 4-option MCQs grounded in retrieved excerpts (verifying option uniqueness, answer index bounds, and source attribution) or serves items from the 27-question offline bank. | `studycoach/quiz.py`, `prompts/quiz_system.txt`, `data/quiz_bank.json` |
-| **Learning Analytics** | Persists quiz attempts in a local SQLite database (`data/progress.sqlite3`), aggregating per-topic accuracy and identifying the weakest topic for revision. | `studycoach/progress.py` |
-| **Web Interface** | Four-tab Streamlit workspace (`AI Tutor`, `Practice Lab`, `Learning Analytics`, `About & Method`) with sidebar document upload and citation inspection. | `app.py`, `.streamlit/config.toml` |
+## Run locally
 
-## Quick Start
+Requires Python 3.11 or later. From the project directory:
 
-Requires **Python 3.11+**. Run the following commands from the project root directory (`app.py`):
-
-**Windows (PowerShell):**
-
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-**macOS / Linux:**
-
-```bash
+```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m streamlit run app.py
 ```
 
-The web interface opens at `http://localhost:8501`.
+On Windows, use `.venv\\Scripts\\python.exe` in place of `.venv/bin/python`. Open the local URL printed by Streamlit. Use a trusted computer and avoid making the server publicly accessible: this prototype has no authentication.
 
-### Optional LLM API Configuration
+## Use
 
-To enable live LLM-generated answers (`llm_grounded`) and dynamic quiz generation (`llm_generated`), copy `.env.example` to `.env` and configure an OpenAI-compatible chat-completions endpoint:
+- Upload PDF, Markdown (`.md`), plain text (`.txt`), Word (`.docx`), or PowerPoint (`.pptx`) files in the sidebar. Each file is limited to 10 MB. PDFs and slides are limited to 100 pages or slides. PDF text must be selectable; scanned pages and images need OCR, which is not included. Convert older `.doc` and `.ppt` files to `.docx` and `.pptx` first. Text inside images and some complex Office objects may not be extracted.
+- Ask a question to search uploaded text and see local source excerpts. Answers are extracts, not LLM-generated explanations; retrieval may miss relevant information.
+- Upload at least two differently named documents to practise matching excerpts to their sources. Practice results are available for the current session. Changing the uploaded files clears chat and practice results.
 
-```ini
-LLM_API_KEY=your_api_key
-LLM_BASE_URL=https://api.openai.com/v1
-LLM_MODEL=gpt-4o-mini
-LLM_TIMEOUT_SECONDS=35
-```
+## Privacy and storage
 
-`LLM_BASE_URL` specifies the API base URL before `/chat/completions`. Restart Streamlit after updating `.env`. Local `.env` credentials and `data/*.sqlite3` files are excluded via `.gitignore`.
+The app does not load files from `knowledge_base/` or `data/quiz_bank.json`, call an LLM provider, use a shared Streamlit content cache, or save new quiz results to SQLite. It ignores LLM API settings. Uploads, chat and results are held in server session memory; browser uploads travel to the Streamlit server, so run it locally rather than on an untrusted host. Streamlit session retention and process memory are not secure erasure guarantees. Streamlit telemetry is disabled in the repository configuration. Third-party packages and the host environment are outside this guarantee.
 
-## Project Structure
+Existing files on disk, including `.env`, previous SQLite records, and locally generated sample data, are not deleted or opened by this workflow. Review and remove them separately if desired. Existing old Git clones, forks and caches may also retain previous history; see [PRIVACY_AUDIT.md](PRIVACY_AUDIT.md).
 
-```text
-app.py                           # Streamlit web interface
-studycoach/
-  ├── __init__.py                # Package metadata
-  ├── knowledge.py               # PDF/Markdown/TXT parsing and chunking
-  ├── retrieval.py               # Hybrid character n-gram TF-IDF + BM25 index
-  ├── llm.py                     # OpenAI-compatible API client and extractive fallback
-  ├── quiz.py                    # JSON quiz generation, validation, and grading
-  └── progress.py                # Local SQLite learning progress store
-knowledge_base/                  # Eight built-in AI topic study notes (.md)
-prompts/                         # System prompts for Q&A and quiz generation
-data/quiz_bank.json              # 27 offline multiple-choice questions
-evaluation/                      # Retrieval benchmark dataset, output, and report
-scripts/
-  ├── evaluate_retrieval.py      # Offline retrieval benchmark runner
-  └── make_presentation.py       # Archived early-draft slide generator (legacy)
-docs/
-  ├── TEAM_TASKS.md              # Team work allocation and development log
-  └── DEMO_SCRIPT.md             # Live demonstration walkthrough outline
-tests/test_core.py               # Automated pytest unit test suite
-```
+## Tests
 
-> **Note on `scripts/make_presentation.py`:** This script is an archived prototype utility used to generate an early draft of the slide layout. It does not reflect the final presentation deck and is not used by the application at runtime.
-
-## Testing & Retrieval Benchmark
-
-Install the development dependencies and run the test suite and retrieval benchmark:
-
-```bash
+```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
-python scripts/evaluate_retrieval.py
 ```
 
-**Current checkout verification (2026-12-07):** `pytest` reports **4 passed, 2 failed, 10 errors**. The tracked repository lacks the built-in `knowledge_base/*.md`, `data/quiz_bank.json`, and `evaluation/retrieval_cases.json` assets; the retrieval benchmark cannot run without them. Earlier claims of 16/16 tests and retrieval hits cannot be reproduced from this checkout. Restore the original approved assets before using the application or reproducing those results.
+The existing historical `test_core.py` suite expects the optional sample `knowledge_base/` and `data/quiz_bank.json` files; those files are not tracked. The privacy workspace tests can run without those samples:
 
-For the privacy audit, secret-scan commands, remaining risks, and the proposed history cleanup, see [PRIVACY_AUDIT.md](PRIVACY_AUDIT.md).
+```sh
+python -m pytest -q tests/test_private_workspace.py
+```
 
-## Technical Limitations
-
-- **Retrieval Scope:** Ranking relies on sparse lexical and character n-gram similarity rather than dense neural embeddings; heavily paraphrased queries may yield lower retrieval scores.
-- **PDF Parsing:** Requires selectable text (`PyMuPDF`); scanned image-only PDFs are not supported without external OCR.
-- **LLM Output Verification:** Programmatic validation enforces quiz JSON schema and source filename matching, but does not guarantee factual correctness of model-generated explanations.
-- **Local Storage:** Learning analytics are stored locally in SQLite (`data/progress.sqlite3`) keyed by learner profile name without multi-user authentication.
+The legacy retrieval benchmark also expects local sample data; its results do not measure answer quality. The archived `scripts/make_presentation.py` generates an early prototype deck and does not describe the current workflow.
