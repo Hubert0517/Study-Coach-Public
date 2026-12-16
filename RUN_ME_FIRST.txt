@@ -1,4 +1,4 @@
-STUDYCOACH — QUICK START
+NOTERILL — QUICK START
 
 Windows PowerShell (run these commands inside the project folder):
 

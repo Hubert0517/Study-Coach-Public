@@ -1,16 +1,18 @@
 @echo off
 setlocal
-title StudyCoach - AI Learning Companion
+title NoteRill - Study Workspace
 
 :: Move to the directory containing this .bat file
 cd /d "%~dp0"
 
-:: If placed one level above the StudyCoach folder, step into it automatically
+:: Also support a launcher placed one directory above the project
 if not exist "app.py" (
-    if exist "StudyCoach\app.py" (
+    if exist "NoteRill\app.py" (
+        cd /d "%~dp0NoteRill"
+    ) else if exist "StudyCoach\app.py" (
         cd /d "%~dp0StudyCoach"
     ) else (
-        echo [Error] Could not find app.py. Please place this .bat file inside the StudyCoach folder.
+        echo [Error] Could not find app.py. Please place this .bat file next to app.py.
         pause
         exit /b 1
     )
@@ -45,11 +47,11 @@ if %errorlevel% neq 0 (
     )
 )
 
-echo [3/3] Starting StudyCoach in your browser...
+echo [3/3] Starting NoteRill in your browser...
 ".venv\Scripts\python.exe" -m streamlit run app.py --server.headless false
 
 if %errorlevel% neq 0 (
     echo.
-    echo [Error] StudyCoach exited with an error.
+    echo [Error] NoteRill exited with an error.
     pause
 )

@@ -1,6 +1,6 @@
-# StudyCoach
+# NoteRill
 
-StudyCoach is a local, upload-first learning workspace. It starts with **no preloaded notes or questions**. Upload your own files to search their contents and practise identifying the source of an excerpt.
+NoteRill is a local, upload-first learning workspace. It starts with **no preloaded notes or questions**. Upload your own files to search their contents and practise identifying the source of an excerpt.
 
 ## Team & Module Responsibilities
 

@@ -1,4 +1,4 @@
-"""Local, session-only StudyCoach workspace."""
+"""Local, session-only NoteRill workspace."""
 from __future__ import annotations
 
 import hashlib
@@ -10,13 +10,13 @@ from studycoach.knowledge import parse_upload
 from studycoach.llm import reference_answer
 from studycoach.retrieval import KnowledgeIndex
 
-st.set_page_config(page_title="StudyCoach", page_icon="✦", layout="wide")
+st.set_page_config(page_title="NoteRill", page_icon="✦", layout="wide")
 for key, default in (("chat", []), ("answers", []), ("quiz", None), ("upload_stamp", None)):
     if key not in st.session_state:
         st.session_state[key] = default
 
 with st.sidebar:
-    st.title("StudyCoach")
+    st.title("NoteRill")
     st.caption("Offline · Session only")
     st.caption("No learning materials are loaded until you upload them. Closing the session clears its in-memory workspace.")
     files = st.file_uploader(
