@@ -6,9 +6,9 @@ NoteRill is a local, upload-first learning workspace. It starts with **no preloa
 
 | Member | Module Focus |
 |---|---|
-| **Hubert0517** | Document parsing, metadata chunking & hybrid retrieval (`studycoach/knowledge.py`, `studycoach/retrieval.py`) |
-| **Team Member 2** | Streamlit interface, session state management & LLM client integration (`app.py`, `studycoach/llm.py`, `prompts/qa_system.txt`) |
-| **Team Member 3** | Quiz generation/validation, SQLite learning analytics & retrieval benchmark (`studycoach/quiz.py`, `studycoach/progress.py`, `prompts/quiz_system.txt`, `evaluation/`) |
+| **Hubert0517** | Document parsing, metadata chunking & hybrid retrieval (`noterill/knowledge.py`, `noterill/retrieval.py`) |
+| **Team Member 2** | Streamlit interface, session state management & LLM client integration (`app.py`, `noterill/llm.py`, `prompts/qa_system.txt`) |
+| **Team Member 3** | Quiz generation/validation, SQLite learning analytics & retrieval benchmark (`noterill/quiz.py`, `noterill/progress.py`, `prompts/quiz_system.txt`, `evaluation/`) |
 
 The attribution describes original module responsibilities. The current application uses an offline, session-only workflow.
 

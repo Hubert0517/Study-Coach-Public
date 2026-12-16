@@ -6,9 +6,9 @@ import random
 
 import streamlit as st
 
-from studycoach.knowledge import parse_upload
-from studycoach.llm import reference_answer
-from studycoach.retrieval import KnowledgeIndex
+from noterill.knowledge import parse_upload
+from noterill.llm import reference_answer
+from noterill.retrieval import KnowledgeIndex
 
 st.set_page_config(page_title="NoteRill", page_icon="✦", layout="wide")
 for key, default in (("chat", []), ("answers", []), ("quiz", None), ("upload_stamp", None)):

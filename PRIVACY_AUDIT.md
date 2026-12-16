@@ -25,7 +25,7 @@ The repository-local author name is `Hubert0517`; the email is `144768213+Hubert
 - Supplemental current-file privacy checks: no remaining known team-name variants, personal emails, student-ID-like numbers, or personal home paths.
 - `git ls-files -ci --exclude-standard`: no tracked files match the strengthened private-file rules.
 - Ignore-policy checks: 17 representative private paths excluded; 6 representative legitimate source/template/data paths allowed.
-- `.venv/bin/python -m compileall -q app.py studycoach scripts tests`: passed.
+- Python compilation of the app, backend package, scripts and tests passed at the time of this audit.
 - `.venv/bin/python -m pytest -q`: **4 passed, 2 failed, 10 errors**. The failures/errors concern missing built-in knowledge notes and `data/quiz_bank.json`. A separate export of the pre-cleanup HEAD produced the same failing test cases and totals, confirming these are pre-existing.
 - `.venv/bin/python scripts/evaluate_retrieval.py`: failed because `knowledge_base` has no study notes. The benchmark case file is also absent from tracked files. Neither datasets nor results were invented or substituted.
 - The archived presentation script was syntax checked but not executed; it writes a presentation outside the repository. Previously generated decks are not sanitized by editing the generator.

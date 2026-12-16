@@ -4,11 +4,11 @@ import tempfile
 
 import pytest
 
-from studycoach.knowledge import load_builtin, parse_upload, split_text
-from studycoach.retrieval import KnowledgeIndex
-from studycoach.llm import reference_answer, answer_question
-from studycoach.quiz import generate_quiz, grade_quiz, load_bank, parse_quiz_json
-from studycoach.progress import save_result, summary, weak_topic, reset_progress
+from noterill.knowledge import load_builtin, parse_upload, split_text
+from noterill.retrieval import KnowledgeIndex
+from noterill.llm import reference_answer, answer_question
+from noterill.quiz import generate_quiz, grade_quiz, load_bank, parse_quiz_json
+from noterill.progress import save_result, summary, weak_topic, reset_progress
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -104,7 +104,7 @@ def test_progress_sqlite():
 
 
 def test_real_api_payload_shape_without_network(monkeypatch):
-    from studycoach.llm import chat_completion, ProviderConfig
+    from noterill.llm import chat_completion, ProviderConfig
     calls = []
     class FakeResponse:
         def raise_for_status(self):
@@ -114,7 +114,7 @@ def test_real_api_payload_shape_without_network(monkeypatch):
     def fake_post(url, **kwargs):
         calls.append((url, kwargs))
         return FakeResponse()
-    monkeypatch.setattr("studycoach.llm.requests.post", fake_post)
+    monkeypatch.setattr("noterill.llm.requests.post", fake_post)
     output = chat_completion("tutor", "alpha-beta pruning?", config=ProviderConfig("TEST_KEY", "http://localhost:1234/v1", "model-id", 10))
     assert "Alpha-beta pruning" in output
     assert calls[0][0] == "http://localhost:1234/v1/chat/completions"
@@ -123,11 +123,11 @@ def test_real_api_payload_shape_without_network(monkeypatch):
 
 
 def test_unavailable_provider_degrades_with_warning(kb, monkeypatch):
-    from studycoach.llm import APIError
+    from noterill.llm import APIError
     monkeypatch.setenv("LLM_API_KEY", "NON_REAL_KEY")
     def failure(*args, **kwargs):
         raise APIError("Temporary outage")
-    monkeypatch.setattr("studycoach.llm.chat_completion", failure)
+    monkeypatch.setattr("noterill.llm.chat_completion", failure)
     result = answer_question("Explain minimax alpha beta pruning", kb)
     assert result["mode"] == "offline_reference"
     assert "outage" in result["warning"]

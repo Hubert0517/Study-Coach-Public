@@ -1,7 +1,7 @@
 """[LEGACY / ARCHIVED SCRIPT] Initial prototype slide deck generator.
 
 NOTE: This script generates an early draft version of the presentation slides
-(`COMP4431_StudyCoach_Presentation_LegacyDraft.pptx`) and does NOT match the
+(`COMP4431_NoteRill_Presentation_LegacyDraft.pptx`) and does NOT match the
 final edited presentation deck. It is retained in `scripts/` for historical
 reference only; do not use it to overwrite the final presentation slides.
 """
@@ -13,7 +13,7 @@ from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT.parent / 'COMP4431_StudyCoach_Presentation_LegacyDraft.pptx'
+OUT = ROOT.parent / 'COMP4431_NoteRill_Presentation_LegacyDraft.pptx'
 prs = Presentation()
 prs.slide_width = Inches(13.333)
 prs.slide_height = Inches(7.5)
@@ -41,7 +41,7 @@ def bg(slide, label=None, num=None):
     if label:
         text(slide, .56,.27,8,.23, label.upper(), 11, MUTED, bold=True)
     line(slide,.54,7.08,12.8,7.08,BORDER,1)
-    text(slide,.56,7.14,7,.18,'STUDYCOACH  /  COMP4431  /  INITIAL PROTOTYPE DRAFT',9,MUTED)
+    text(slide,.56,7.14,7,.18,'NOTERILL  /  COMP4431  /  INITIAL PROTOTYPE DRAFT',9,MUTED)
     if num is not None: text(slide,12.33,7.13,.45,.19,f'{num:02d}',9,MUTED,align=PP_ALIGN.RIGHT)
 
 def shape(slide,x,y,w,h,fill=PANEL,radius=True,line_col=BORDER):
@@ -101,7 +101,7 @@ for i,(a,b) in enumerate([('01','Ask a question'),('02','Retrieve evidence'),('0
     circle(s,9.4,yy,.42,[PURPLE,CYAN,GREEN,GOLD][i]); text(s,9.51,yy+.1,.22,.2,a,9,NAVY,True)
     text(s,10.06,yy+.075,2.12,.36,b,15,WHITE)
     if i<3: line(s,9.61,yy+.46,9.61,yy+.8,BORDER,2)
-text(s,.74,1.35,7.83,.95,'STUDYCOACH',48,WHITE,True)
+text(s,.74,1.35,7.83,.95,'NOTERILL',48,WHITE,True)
 text(s,.77,2.44,7.2,1.21,'A grounded AI tutor that turns study notes into answers, practice, and progress.',26,MUTED)
 pill(s,.76,4.40,2.45,'RAG + SOURCES',CYAN)
 pill(s,3.36,4.40,2.36,'EXPLAINABLE QUIZZES',PURPLE)

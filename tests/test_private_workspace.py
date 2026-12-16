@@ -18,7 +18,7 @@ def test_office_documents_are_parsed_in_memory():
     from io import BytesIO
     from docx import Document
     from pptx import Presentation
-    from studycoach.knowledge import parse_upload
+    from noterill.knowledge import parse_upload
 
     word = Document()
     word.add_paragraph('Bayesian inference updates a prior.')
@@ -39,7 +39,7 @@ def test_office_documents_are_parsed_in_memory():
 
 def test_invalid_office_and_legacy_formats_rejected():
     import pytest
-    from studycoach.knowledge import parse_upload
+    from noterill.knowledge import parse_upload
     for filename, content in [('bad.docx', b'not a zip'), ('old.doc', b'legacy'), ('old.ppt', b'legacy')]:
         with pytest.raises(ValueError):
             parse_upload(filename, content)
@@ -49,7 +49,7 @@ def test_expanded_office_archive_limit():
     import pytest
     from io import BytesIO
     from zipfile import ZIP_DEFLATED, ZipFile
-    from studycoach.knowledge import parse_upload
+    from noterill.knowledge import parse_upload
     buf = BytesIO()
     with ZipFile(buf, 'w', ZIP_DEFLATED) as archive:
         archive.writestr('large.xml', b'x' * (51 * 1024 * 1024))
@@ -58,9 +58,9 @@ def test_expanded_office_archive_limit():
 
 
 def test_uploaded_text_can_be_searched_locally_without_network(monkeypatch):
-    from studycoach.knowledge import parse_upload
-    from studycoach.retrieval import KnowledgeIndex
-    from studycoach.llm import reference_answer
+    from noterill.knowledge import parse_upload
+    from noterill.retrieval import KnowledgeIndex
+    from noterill.llm import reference_answer
     import requests
 
     def blocked(*args, **kwargs):
